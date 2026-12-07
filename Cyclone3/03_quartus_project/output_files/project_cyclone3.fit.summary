@@ -1,0 +1,16 @@
+Fitter Status : Successful - Mon Dec 07 23:02:02 2026
+Quartus II 64-Bit Version : 13.1.0 Build 162 10/23/2013 SJ Web Edition
+Revision Name : project_cyclone3
+Top-level Entity Name : top_cyclone3_sobel_otsu
+Family : Cyclone III
+Device : EP3C120F780C7
+Timing Models : Final
+Total logic elements : 1,412 / 119,088 ( 1 % )
+    Total combinational functions : 1,246 / 119,088 ( 1 % )
+    Dedicated logic registers : 799 / 119,088 ( < 1 % )
+Total registers : 799
+Total pins : 13 / 532 ( 2 % )
+Total virtual pins : 0
+Total memory bits : 24,832 / 3,981,312 ( < 1 % )
+Embedded Multiplier 9-bit elements : 14 / 576 ( 2 % )
+Total PLLs : 0 / 4 ( 0 % )

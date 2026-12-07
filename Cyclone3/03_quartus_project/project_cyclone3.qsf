@@ -1,0 +1,64 @@
+set_global_assignment -name FAMILY "Cyclone III"
+set_global_assignment -name DEVICE EP3C120F780C7
+set_global_assignment -name TOP_LEVEL_ENTITY top_cyclone3_sobel_otsu
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/top_cyclone3_sobel_otsu.v
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/uart_rx_tx.v
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/sync_fifo.v
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/line_buffer_3x3.v
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/sobel_kernel.v
+set_global_assignment -name VERILOG_FILE ../02_fpga_rtl/otsu_dynamic_threshold.v
+set_global_assignment -name SDC_FILE project_cyclone3.sdc
+
+# ---------------------------------------------------------------------------------------------
+# Pin assignments. Source: Altera "Cyclone III Development Board Reference Manual" (3C120 host
+# board, EP3C120F780), tables for clock, user push buttons, user DIP switch, user LEDs and
+# HSMC port B. STATUS of each pin is listed in 00_REVIEW/REVIEW_REPORT.md.
+# ---------------------------------------------------------------------------------------------
+# clkin_50 (Y5 50 MHz oscillator, 1.8 V)                         [verified in manual]
+set_location_assignment PIN_AH15 -to clk_50m
+# CPU_RESETn push button S5 (active low)                         [pin verified; level: see report]
+set_location_assignment PIN_T21 -to rst_n
+# USER_DIPSW0 = SW6 position 1, open = logic 1                   [verified in manual]
+set_location_assignment PIN_AC14 -to sw_mode
+# UART to an EXTERNAL 3.3 V TTL USB-UART adapter. The board has no RS-232/USB-UART to the FPGA
+# (the on-board USB connector goes to the MAX II / USB-Blaster only). Use HSMC port B (J9)
+# dedicated CMOS I/O pins, 2.5 V bank:                           [pin numbers verified in manual]
+#   HSMB_D0 = PIN_G24 = J9 pin 41  -> FPGA uart_rx  (adapter TXD)
+#   HSMB_D1 = PIN_H23 = J9 pin 42  -> FPGA uart_tx  (adapter RXD)
+# (previous file used U22/U21: U22 is HSMB_RX_D_P12, U21 could not be verified as a safe signal)
+set_location_assignment PIN_G24 -to uart_rx
+set_location_assignment PIN_H23 -to uart_tx
+# USER_LED0..7 (1.8 V)                                           [verified in manual]
+set_location_assignment PIN_AD15 -to led[0]
+set_location_assignment PIN_AE20 -to led[1]
+set_location_assignment PIN_AF18 -to led[2]
+set_location_assignment PIN_AD19 -to led[3]
+set_location_assignment PIN_AE15 -to led[4]
+set_location_assignment PIN_AC17 -to led[5]
+set_location_assignment PIN_AG19 -to led[6]
+set_location_assignment PIN_AF19 -to led[7]
+set_global_assignment -name LAST_QUARTUS_VERSION 13.1
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+# Unused pins are shared with flash / SRAM / MAX II / HSMC on this board: never drive them.
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to uart_rx
+set_instance_assignment -name IO_STANDARD "2.5 V" -to uart_tx
+set_instance_assignment -name IO_STANDARD "1.8 V" -to clk_50m
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[7]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[6]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[5]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[4]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[3]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[2]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[1]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[0]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to sw_mode
+set_instance_assignment -name IO_STANDARD "2.5 V" -to rst_n
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

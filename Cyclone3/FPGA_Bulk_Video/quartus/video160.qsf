@@ -1,0 +1,42 @@
+set_global_assignment -name FAMILY "Cyclone III"
+set_global_assignment -name DEVICE EP3C120F780C7
+set_global_assignment -name TOP_LEVEL_ENTITY bulk_video
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name VERILOG_FILE ../../USB_Blaster_Quality/rtl/line_buffer_3x3.v
+set_global_assignment -name VERILOG_FILE ../../USB_Blaster_Quality/rtl/thin_sobel.v
+set_global_assignment -name VERILOG_FILE ../../02_fpga_rtl/otsu_dynamic_threshold.v
+set_global_assignment -name SDC_FILE bulk_video.sdc
+
+set_location_assignment PIN_AH15 -to clk_50m
+set_location_assignment PIN_T21 -to rst_n
+set_location_assignment PIN_AD15 -to led[0]
+set_location_assignment PIN_AE20 -to led[1]
+set_location_assignment PIN_AF18 -to led[2]
+set_location_assignment PIN_AD19 -to led[3]
+set_location_assignment PIN_AE15 -to led[4]
+set_location_assignment PIN_AC17 -to led[5]
+set_location_assignment PIN_AG19 -to led[6]
+set_location_assignment PIN_AF19 -to led[7]
+set_global_assignment -name LAST_QUARTUS_VERSION 13.1
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_instance_assignment -name IO_STANDARD "1.8 V" -to clk_50m
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[7]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[6]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[5]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[4]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[3]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[2]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[1]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to led[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to rst_n
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VERILOG_FILE ../rtl/bulk_video.v
+set_parameter -name W 160
+set_parameter -name H 120
